@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拓竹 H2C · 拓竹打印机手册</title>
+  <link rel="stylesheet" href="chapter-pages.css">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <main>
+    <header>
+      <p><a href="index.html">← 手册首页</a></p>
+      <h1>拓竹 H2C</h1>
+    </header>
+    <div class="placeholder">
+      <img class="chapter-image" src="images/h2c.png" width="1767" height="1767" alt="拓竹 H2C 打印机">
+    </div>
+    <section class="chapter-section" id="cameras" aria-labelledby="cameras-title">
+      <h2 id="cameras-title">喷嘴摄像头与工具头摄像头</h2>
+      <h3 id="nozzle-camera">喷嘴摄像头</h3>
+      <p>喷嘴摄像头位于 H2C 的工具头上，在喷嘴的后面。可实现热端裹头，空打，炒面检测和废料滑梯位置标定。</p>
+      <h3 id="toolhead-camera">工具头摄像头</h3>
+      <p>工具头摄像头位于工具头右侧，镜头朝下对准打印板。主要用于运动精度校准、高精度喷嘴偏移校准，以及打印板与激光平台标识码的识别。</p>
+      <figure>
+        <img src="images/h2c-toolhead-camera.png" width="1280" height="855" loading="lazy" alt="拓竹 Wiki 示意图，工具头摄像头在右侧红框内，喷嘴摄像头在下方红框内。">
+      </figure>
+    </section>
+    <section class="chapter-section" id="chamber-heater" aria-labelledby="chamber-heater-title">
+      <h2 id="chamber-heater-title">腔温加热组件</h2>
+      <p>腔温加热组件位于打印机背后，在排气格栅和空气滤芯下方。该加热组件可将腔温主动提升至环境温度以上（最高 65 ℃）</p>
+      <figure>
+        <img src="images/h2c-chamber-heater.png" width="1280" height="855" loading="lazy" alt="H2C 腔温加热组件的位置，图中用红框标出。">
+      </figure>
+    </section>
+    <section class="chapter-section" id="air-filter" aria-labelledby="air-filter-title">
+      <h2 id="air-filter-title">空气滤芯</h2>
+      <p>空气滤芯位于打印机背后，在腔体外排风扇前面和腔温加热组件上面。当腔体外排风扇从腔室抽气时，气流可选择性流经空气滤芯，确保空气在排出打印机前实现过滤净化。这由打印机根据耗材种类自动控制。</p>
+      <figure>
+        <img src="images/h2c-air-filter.png" width="855" height="843" loading="lazy" alt="拓竹 Wiki 维护示意图，红框标出排风扇前方的空气滤芯。">
+      </figure>
+    </section>
+    <section class="chapter-section" id="tpu-right-nozzle" aria-labelledby="tpu-right-nozzle-title">
+      <h2 id="tpu-right-nozzle-title">TPU 耗材的喷嘴选择</h2>
+      <p>打印 TPU 85A 与 90A 耗材时，应始终使用右喷嘴。</p>
+      <figure>
+        <img src="images/h2c-tpu-right-nozzle.png" width="1280" height="550" loading="lazy" alt="H2C 打印 TPU 耗材的右喷嘴示意图。">
+      </figure>
+    </section>
+    <section class="chapter-section" id="bed-accessories" aria-labelledby="bed-accessories-title">
+      <h2 id="bed-accessories-title">热床附件</h2>
+      <figure>
+        <img src="images/h2c-bed-accessories.png" width="1200" height="494" loading="lazy" alt="热床后方三处附件：1 喷嘴偏移校准传感器，2 擦嘴钢片，3 校准贴纸。">
+      </figure>
+      <ol>
+        <li><strong>喷嘴偏移校准传感器</strong> - 用于校准左右热端以及Vortek智能感应热端的偏移量，确保切换的热端的定位完全一致</li>
+        <li><strong>擦嘴钢片</strong> - 以清洁喷嘴，确保喷嘴端面保持光滑。</li>
+        <li><strong>校准贴纸</strong> - 用于校准工具头摄像头（摄像头可用于运动精度校准，高精度喷嘴偏移校准）。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
