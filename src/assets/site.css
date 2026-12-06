@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  /* The darker green keeps small text readable. */
+  --brand: #00ae41;
+  --green: #08622d;
+  --ink: #172624;
+  --muted: #4b615a;
+  --line: #d9e5de;
+  --tint: #eaf8ee;
+  --paper: #fff;
+  --background: #f4f7f5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.75 system-ui, "Microsoft YaHei", sans-serif; }
+main { width: min(1040px, calc(100% - 32px)); margin: 36px auto 56px; }
+header { padding: clamp(20px, 5vw, 50px); border: 2px solid var(--brand); border-radius: 18px; }
+h1 { font-size: clamp(1.9rem, 5vw, 3.3rem); line-height: 1.2; margin: .25em 0; }
+header p { margin: 0; color: var(--green); }
+.label { font-size: .83rem; font-weight: 750; letter-spacing: .10em; }
+a { color: var(--green); text-underline-offset: 3px; }
+
+@media (max-width: 690px) {
+  main { margin-top: 16px; }
+}

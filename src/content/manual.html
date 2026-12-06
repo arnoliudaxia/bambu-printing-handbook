@@ -1,45 +1,3 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>切片设置 · 拓竹打印机手册</title>
-<style>
-:root{color-scheme:light;--ink:#172624;--muted:#4b615a;--green:#096545;--paper:#fff;--line:#d9e5de;--tint:#ebf6ef}
-*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1040px,100% - 32px);margin:36px auto 56px}header{padding:clamp(20px,5vw,50px);background:#103b2d;color:white;border-radius:18px}h1{font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.2;margin:.25em 0}header p{margin:0;color:#d1ebdc}.label{font-size:.83rem;font-weight:750;letter-spacing:.10em}.layout{display:grid;grid-template-columns:195px minmax(0,1fr);gap:28px;margin-top:28px}nav{align-self:start;position:sticky;top:20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px}nav p{margin:0 0 6px;font-weight:bold}nav ol{margin:0;padding-left:22px}a{color:var(--green);text-underline-offset:3px}nav a{display:block;padding:3px 0}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 16px;padding:clamp(16px,4vw,30px);scroll-margin-top:16px}h2{margin:0 0 12px;line-height:1.35;font-size:clamp(1.25rem,3vw,1.55rem)}h2 span{color:var(--green);font-size:.75em;margin-right:8px}p{margin:.65em 0}ul{padding-left:1.4em}li+li{margin-top:.35em}.note{background:var(--tint);border-left:4px solid var(--green);padding:10px 14px;margin:14px 0 0}table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;color:var(--muted)}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 9px}thead{background:var(--tint)}figure{margin:14px 0}svg{width:100%;max-width:440px;height:auto;display:block;background:#f4f7f5;border-radius:8px}figcaption,footer{color:var(--muted);font-size:.9rem;margin-top:6px}dt{font-weight:750;color:var(--green)}dd{margin:2px 0 10px}@media(max-width:690px){main{margin-top:16px}.layout{display:block}nav{position:static;margin-bottom:16px}nav ol{columns:2;column-gap:24px}nav li{break-inside:avoid;margin-top:0}}
-/* #00ae41 is the brand accent; darker green keeps small text readable. */
-:root{--brand:#00ae41;--green:#08622d;--tint:#eaf8ee}
-header{background:transparent;border:2px solid var(--brand);color:var(--ink)}
-header p{color:var(--green)}
-.note{border-left-color:var(--brand)}
-nav a:hover{background:var(--tint)}
-nav a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.chapter-intro{margin-bottom:16px}
-.chapter{scroll-margin-top:16px}
-.chapter-intro h2{margin-bottom:4px;font-size:clamp(1.5rem,4vw,2rem)}
-.chapter-intro p{margin:0;color:var(--muted)}
-section h3{margin:0 0 12px;line-height:1.35;font-size:clamp(1.25rem,3vw,1.55rem)}
-section h3 span{color:var(--green);font-size:.75em;margin-right:8px}
-.subnav{margin:0 0 4px;padding-left:1.1em;font-size:.9rem}
-.subtopic{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;scroll-margin-top:16px}
-.subtopic h4{font-size:1.1rem;margin:0 0 8px}
-.layer-comparison img{display:block;width:100%;height:auto}
-.layer-comparison figcaption{margin:0}
-.layer-comparison dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;background:#008633;color:#fff;text-align:center;font-size:clamp(.78rem,2.4vw,1.08rem);font-variant-numeric:tabular-nums}
-.layer-comparison dl > div{padding:10px 4px}
-.layer-comparison dt,.layer-comparison dd{display:inline;color:inherit;margin:0;white-space:nowrap}
-.layer-comparison dt{font-weight:400}
-.layer-comparison dd:not(:last-child)::after{content:"";display:block}
-@media(max-width:420px){.layer-comparison dt,.layer-comparison dd{display:block}.layer-comparison dd:not(:last-child){margin-bottom:4px}}
-</style>
-<link rel="icon" type="image/png" href="favicon.png">
-</head>
-<body>
-<main>
-<header>
-  <p><a href="index.html">← 手册首页</a></p>
-  <h1>切片设置</h1>
-</header>
 <div class="layout">
   <nav aria-label="手册目录">
     <p><a href="#slicing">切片设置</a></p>
@@ -115,13 +73,13 @@ section h3 span{color:var(--green);font-size:.75em;margin-right:8px}
     </section>
     <section id="seam">
       <h3><span>03</span>接缝位置</h3>
-      <img src="images/seam-position-comparison.png" width="1648" height="950" style="display:block;width:100%;height:auto" loading="lazy" alt="橙色狼模型的四种接缝位置对比，从左到右为最近、对齐、随机、背后。">
+      <img src="images/seam-position-comparison.png" width="1648" height="950" class="responsive-image" loading="lazy" alt="橙色狼模型的四种接缝位置对比，从左到右为最近、对齐、随机、背后。">
     </section>
     <section id="single-wall">
       <h3><span>04</span>顶面单层墙</h3>
       <p>对于<strong>顶部平坦的模型（如立方体）</strong>，可以获得光滑利落的表面；但对于<strong>顶部为曲面的模型（如球体）</strong>，顶部可能出现明显层纹，影响表面细节。</p>
       <figure>
-        <img src="images/top-single-wall-preview.jpg" width="1154" height="619" style="display:block;width:100%;height:auto" loading="lazy" alt="Bambu Studio 切片预览：顶面单层墙设为顶面，红框标出立方体平坦顶面和球体顶部的环状层纹。">
+        <img src="images/top-single-wall-preview.jpg" width="1154" height="619" class="responsive-image" loading="lazy" alt="Bambu Studio 切片预览：顶面单层墙设为顶面，红框标出立方体平坦顶面和球体顶部的环状层纹。">
       </figure>
       <p class="note">打印曲面顶面时，建议在「质量 → 高级 → 顶面单层墙」选择<strong>不使用</strong>，以减少层纹，让曲面更平滑。</p>
     </section>
@@ -130,7 +88,7 @@ section h3 span{color:var(--green);font-size:.75em;margin-right:8px}
       <p>这个功能在外墙打印路径中加入微小抖动，做出<strong>类似绒毛</strong>的粗糙纹理，可弱化层纹、振纹和接缝，也能<strong>增加表面摩擦力</strong>。例如动物皮毛质感和自行车握把的防滑纹理。</p>
       <blockquote class="note">可以通过调整绒毛表面的点间距和厚度，来自定义纹理效果与粗糙度，以获得不同的手感和观感体验。</blockquote>
       <figure>
-        <img src="images/fuzzy-skin-preview.jpg" width="692" height="371" style="display:block;width:100%;max-width:692px;height:auto" loading="lazy" alt="Bambu Studio 中启用绒毛表面的柯基模型切片预览">
+        <img src="images/fuzzy-skin-preview.jpg" width="692" height="371" class="responsive-image fuzzy-preview" loading="lazy" alt="Bambu Studio 中启用绒毛表面的柯基模型切片预览">
       </figure>
     </section>
     <section id="support">
@@ -171,6 +129,3 @@ section h3 span{color:var(--green);font-size:.75em;margin-right:8px}
     <footer>本章依据提供的 7 张 Bambu Studio 教程截图整理。未补写截图中只有标题、没有正文的条目。</footer>
   </article>
 </div>
-</main>
-</body>
-</html>

@@ -1,18 +1,3 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AMS · 拓竹打印机手册</title>
-  <link rel="stylesheet" href="chapter-pages.css?v=3">
-  <link rel="icon" type="image/png" href="favicon.png">
-</head>
-<body>
-  <main class="with-floating-toc">
-    <header>
-      <p><a href="index.html">← 手册首页</a></p>
-      <h1>AMS</h1>
-    </header>
     <section class="chapter-section" id="ams-1" aria-labelledby="ams-1-title">
       <h2 id="ams-1-title">AMS（1 代）</h2>
       <p>AMS 的另一项重要功能是自动续料，可以在当前槽位耗材耗尽时，自动切换送入另一个槽位中相同的接续耗材。</p>
@@ -26,18 +11,27 @@
         <img src="images/ams-2-pro.png" width="850" height="463" loading="lazy" alt="拓竹 AMS 2 Pro">
       </figure>
       <h3 id="rotating-drying">旋转烘干</h3>
-      <p>AMS 2 Pro 的一大特色是耗材烘干，温度最高可达 65°C，在烘干过程中，设备内部的自动通风口会根据湿度状况自动开启或关闭，以排出湿气或保持密封。</p>
-      <p>此外，AMS 2 Pro 会在烘干过程中自动旋转料盘，确保耗材受热均匀，达到更高效的烘干效果。</p>
       <div class="figure-pair">
         <figure>
           <img src="images/ams-2-pro-drying.png" width="1000" height="850" loading="lazy" alt="AMS 2 Pro 耗材烘干示意图，图中标出 PETG HF 在 65°C 下烘干 12 小时的示例。">
+          <figcaption>AMS 2 Pro 的一大特色是耗材烘干，温度最高可达 65°C，在烘干过程中，设备内部的自动通风口会根据湿度状况自动开启或关闭，以排出湿气或保持密封。</figcaption>
         </figure>
         <figure>
           <img src="images/ams-2-pro-rotating-drying.gif" width="678" height="410" loading="lazy" alt="AMS 2 Pro 在烘干过程中自动旋转料盘的演示。">
+          <figcaption>此外，AMS 2 Pro 会在烘干过程中自动旋转料盘，确保耗材受热均匀，达到更高效的烘干效果。</figcaption>
         </figure>
       </div>
-      <aside class="chapter-note" aria-label="烘干后的冷却提醒">
+      <aside class="chapter-note chapter-note--warning" aria-label="烘干后的冷却警告">
+        <svg class="chapter-note-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.8 13.5a2 2 0 0 1-1.7 3H4.2a2 2 0 0 1-1.7-3zM12 9v4m0 4h.01"/>
+        </svg>
         <p><strong>冷却：</strong>使用高温烘干后，建议让 AMS 2 Pro 或 AMS HT 冷却 5~10 分钟。因为高温状态下耗材较软，容易变形并卡在送料和挤出齿轮中。</p>
+      </aside>
+      <aside class="chapter-note chapter-note--warning" aria-label="烘干供电警告">
+        <svg class="chapter-note-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.8 13.5a2 2 0 0 1-1.7 3H4.2a2 2 0 0 1-1.7-3zM12 9v4m0 4h.01"/>
+        </svg>
+        <p><strong>供电：</strong>打印机供电只能同时支持一个 AMS 烘干，如果需要同时烘干，需要使用外置电源。</p>
       </aside>
       <h3 id="adaptive-vent">自适应风门</h3>
       <p>AMS 2 Pro 配备了小型的自动通风口，在烘干过程中会自动开启以排出湿气，烘干完成后则会自动关闭以密封机体。</p>
@@ -54,6 +48,12 @@
       </figure>
       <h3 id="ams-ht-drying">高温旋转烘干</h3>
       <p>最高烘干温度可达 85°C。</p>
+      <aside class="chapter-note chapter-note--warning" aria-label="AMS HT 烘干供电警告">
+        <svg class="chapter-note-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 4.2a2 2 0 0 1 3.4 0l7.8 13.5a2 2 0 0 1-1.7 3H4.2a2 2 0 0 1-1.7-3zM12 9v4m0 4h.01"/>
+        </svg>
+        <p><strong>供电：</strong>AMS HT 的烘干必须使用外置电源。</p>
+      </aside>
       <figure>
         <img src="images/ams-ht-drying.png" width="1000" height="850" loading="lazy" alt="AMS HT 高温旋转烘干示意图">
       </figure>
@@ -63,42 +63,3 @@
         <img src="images/ams-ht-tpu-outlet.png" width="889" height="777" loading="lazy" alt="AMS HT 的 TPU 出料口示意图">
       </figure>
     </section>
-  </main>
-    <nav class="floating-toc" id="ams-toc" aria-label="AMS 目录">
-      <ul>
-        <li><a href="#ams-1" aria-current="location">AMS（1 代）</a></li>
-        <li><a href="#ams-2-pro">AMS 2 Pro</a>
-          <ul>
-            <li><a href="#rotating-drying">旋转烘干</a></li>
-            <li><a href="#adaptive-vent">自适应风门</a></li>
-          </ul>
-        </li>
-        <li><a href="#ams-ht">AMS HT（Automatic Material System High Temperature）</a>
-          <ul>
-            <li><a href="#ams-ht-drying">高温旋转烘干</a></li>
-            <li><a href="#ams-ht-tpu-outlet">TPU 出料口</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  <script>
-    const tocLinks = [...document.querySelectorAll("#ams-toc a")];
-    const tocTargets = tocLinks.map(link => document.getElementById(link.hash.slice(1)));
-    function updateToc() {
-      const threshold = Math.min(180, window.innerHeight * .25);
-      let active = 0;
-      tocTargets.forEach((target, index) => {
-        if (target.getBoundingClientRect().top <= threshold) active = index;
-      });
-      tocLinks.forEach((link, index) => {
-        if (index === active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    }
-    window.addEventListener("scroll", updateToc, {passive: true});
-    window.addEventListener("resize", updateToc);
-    window.addEventListener("load", updateToc);
-    updateToc();
-  </script>
-</body>
-</html>
