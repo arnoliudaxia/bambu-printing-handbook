@@ -69,7 +69,10 @@ const chapters = [
     toc: [
       ['#pla', 'PLA（聚乳酸）'],
       ['#petg', 'PETG（聚对苯二甲酸乙二醇酯）'],
-      ['#tpu', 'TPU（热塑性聚氨酯）', [['#tpu-compatibility', 'TPU 与打印机的兼容性']]],
+      ['#tpu', 'TPU（热塑性聚氨酯）', [
+        ['#tpu-compatibility', 'TPU 与打印机的兼容性'],
+        ['#tpu-support', '支撑耗材与拆除'],
+      ]],
       ['#abs', 'ABS（丙烯腈-丁二烯-苯乙烯共聚物）'],
       ['#asa', 'ASA（丙烯腈-苯乙烯-丙烯酸酯共聚物）'],
       ['#pc', 'PC （聚碳酸酯）'],
