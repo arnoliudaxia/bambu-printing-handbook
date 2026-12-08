@@ -79,6 +79,22 @@ const chapters = [
       ['#pa', 'PA （聚酰胺 / 尼龙）'],
     ],
   },
+  {
+    file: 'plates.html',
+    heading: '打印板',
+    toc: [
+      ['#textured-pei', '纹理 PEI 打印板', [
+        ['#textured-pei-features', '主要特点'],
+        ['#textured-pei-use-cases', '使用场景'],
+        ['#textured-pei-cleaning', '清洁方法'],
+      ]],
+      ['#engineering-plate', '工程材料打印板', [['#engineering-plate-features', '主要特点']]],
+      ['#glue', '胶水', [
+        ['#solid-glue', '固体胶'],
+        ['#liquid-glue', '液体胶'],
+      ]],
+    ],
+  },
 ];
 
 export const pages = [
