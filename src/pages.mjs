@@ -1,16 +1,89 @@
 export const siteTitle = '拓竹打印机手册';
 
-export const pages = [
-  { file: 'index.html', heading: siteTitle, home: true },
-  { file: 'manual.html', heading: '切片设置', stylesheet: 'slicing.css' },
-  { file: 'h2c.html', heading: '拓竹 H2C' },
+// TOC entries are [href, label, optional children] in reading order.
+const chapters = [
+  {
+    file: 'manual.html',
+    heading: '切片设置',
+    stylesheet: 'slicing.css',
+    mainClass: 'slicing-page',
+    tocHeadingHref: '#slicing',
+    toc: [
+      ['#layer', '层高', [['#first-layer', '首层层高']]],
+      ['#repair', '非流形与模型修复'],
+      ['#seam', '接缝位置'],
+      ['#single-wall', '顶面单层墙'],
+      ['#fuzzy', '绒毛表面'],
+      ['#support', '支撑间距'],
+      ['#multi-material-printing', '多材料打印', [
+        ['#mixed-material-support', '异料支撑'],
+        ['#temperature-gap-risk', '温差风险'],
+        ['#interlocking-beams', '互锁梁'],
+      ]],
+    ],
+  },
+  {
+    file: 'h2c.html',
+    heading: '拓竹 H2C',
+    toc: [
+      ['#cameras', '喷嘴摄像头与工具头摄像头', [
+        ['#nozzle-camera', '喷嘴摄像头'],
+        ['#toolhead-camera', '工具头摄像头'],
+      ]],
+      ['#chamber-heater', '腔温加热组件'],
+      ['#air-filter', '空气滤芯'],
+      ['#tpu-right-nozzle', 'TPU 耗材的喷嘴选择'],
+      ['#bed-accessories', '热床附件'],
+    ],
+  },
   {
     file: 'ams.html',
     heading: 'AMS',
-    mainClass: 'with-floating-toc',
-    afterMain: 'ams-toc.html',
-    script: 'ams-toc.js',
+    toc: [
+      ['#ams-1', 'AMS（1 代）'],
+      ['#ams-2-pro', 'AMS 2 Pro', [
+        ['#rotating-drying', '旋转烘干'],
+        ['#adaptive-vent', '自适应风门'],
+      ]],
+      ['#ams-ht', 'AMS HT（Automatic Material System High Temperature）', [
+        ['#ams-ht-drying', '高温旋转烘干'],
+        ['#ams-ht-tpu-outlet', 'TPU 出料口'],
+      ]],
+    ],
   },
-  { file: 'troubleshooting.html', heading: '故障排除' },
-  { file: 'materials.html', heading: '打印材料', mainClass: 'materials-page' },
+  {
+    file: 'troubleshooting.html',
+    heading: '故障排除',
+    toc: [
+      ['#stringing', '拉丝'],
+      ['#warping', '翘曲'],
+      ['#under-extrusion', '挤出不足'],
+      ['#over-extrusion', '过度挤出'],
+      ['#surface-holes', '模型表面有孔洞'],
+    ],
+  },
+  {
+    file: 'materials.html',
+    heading: '打印材料',
+    mainClass: 'materials-page',
+    toc: [
+      ['#pla', 'PLA（聚乳酸）'],
+      ['#petg', 'PETG（聚对苯二甲酸乙二醇酯）'],
+      ['#tpu', 'TPU（热塑性聚氨酯）', [['#tpu-compatibility', 'TPU 与打印机的兼容性']]],
+      ['#abs', 'ABS（丙烯腈-丁二烯-苯乙烯共聚物）'],
+      ['#asa', 'ASA（丙烯腈-苯乙烯-丙烯酸酯共聚物）'],
+      ['#pc', 'PC （聚碳酸酯）'],
+      ['#pa', 'PA （聚酰胺 / 尼龙）'],
+    ],
+  },
+];
+
+export const pages = [
+  {
+    file: 'index.html',
+    heading: siteTitle,
+    home: true,
+    mainClass: 'home-page',
+  },
+  ...chapters,
 ];

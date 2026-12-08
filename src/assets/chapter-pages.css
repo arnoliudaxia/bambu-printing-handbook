@@ -1,5 +1,4 @@
 a:focus-visible{outline:3px solid var(--green);outline-offset:4px}
-.chapter-list{margin-top:28px}
 .chapter-list h2{margin:0 0 12px;font-size:1.3rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .card,.placeholder,.chapter-section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,26px)}
@@ -20,17 +19,15 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 .chapter-section h2{margin:0 0 12px;font-size:1.4rem;line-height:1.4}
 .chapter-section figure{margin:16px 0 0}
 .chapter-section figure img{display:block;width:min(100%,645px);height:auto;margin-inline:auto}
-.materials-page .chapter-section figure img{width:100%}
+.materials-page .chapter-section figure img,
+.chapter-section .full-width-figure img{width:100%}
+.material-table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.material-table{width:100%;min-width:660px;border-collapse:collapse;font-size:.92rem}
+.material-table :is(th,td){padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.material-table thead{background:var(--tint)}
+.material-table tbody tr:nth-child(even){background:var(--background)}
+.material-table tbody tr:last-child > *{border-bottom:0}
 .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:16px}
 .figure-pair figure{margin:0}
 .figure-pair figcaption{margin-top:8px;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
-.with-floating-toc{width:min(1040px,calc(100% - 560px));margin-inline:auto}
-.floating-toc{position:fixed;z-index:10;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:248px;max-height:min(65vh,360px);overflow:auto;padding:16px 12px;background:var(--paper);border:1px solid #edf1ef;box-shadow:0 10px 32px #17262430;font-size:.9rem;line-height:1.35}
-.floating-toc ul{list-style:none;margin:0;padding:0}
-.floating-toc ul ul a{padding-left:29px}
-.floating-toc a{display:block;padding:4px 8px 4px 12px;border-left:3px solid transparent;color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
-.floating-toc a:hover{background:var(--tint);color:var(--green)}
-.floating-toc a[aria-current]{border-left-color:var(--brand);color:var(--green);font-weight:750}
-.with-floating-toc h3{scroll-margin-top:16px}
-@media(max-width:1199px){.with-floating-toc{width:min(1040px,calc(100% - 32px));margin-bottom:220px}.with-floating-toc :is(section,h3){scroll-margin-bottom:min(38vh,200px)}.floating-toc{width:min(210px,53vw);right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-height:min(36vh,190px);padding:9px 6px;font-size:.82rem}}
 @media(max-width:690px){.figure-pair{gap:8px}}

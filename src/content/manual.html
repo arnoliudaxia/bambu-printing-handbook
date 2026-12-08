@@ -1,23 +1,3 @@
-<div class="layout">
-  <nav aria-label="手册目录">
-    <p><a href="#slicing">切片设置</a></p>
-    <ol>
-      <li><a href="#layer">层高</a>
-        <ul class="subnav"><li><a href="#first-layer">首层层高</a></li></ul>
-      </li>
-      <li><a href="#repair">非流形与模型修复</a></li>
-      <li><a href="#seam">接缝位置</a></li>
-      <li><a href="#single-wall">顶面单层墙</a></li>
-      <li><a href="#fuzzy">绒毛表面</a></li>
-      <li><a href="#support">支撑间距</a></li>
-      <li><a href="#multi-material-printing">多材料打印</a>
-        <ul class="subnav">
-          <li><a href="#mixed-material-support">异料支撑</a></li>
-          <li><a href="#temperature-gap-risk">温差风险</a></li>
-        </ul>
-      </li>
-    </ol>
-  </nav>
   <article class="chapter" id="slicing" aria-label="切片设置正文">
     <div class="chapter-intro">
       <p>Bambu Studio：从模型修复到表面与支撑，了解参数的作用和调整时机。</p>
@@ -116,6 +96,7 @@
       <h3><span>07</span>多材料打印</h3>
       <div class="subtopic" id="mixed-material-support">
         <h4>异料支撑</h4>
+        <p>有时，两种耗材不粘连反而很有用。例如，您可以将其中一种材料打印成支撑结构，这样它就可以轻松地从主体上取下。</p>
         <ul>
           <li>PVA 与 PLA 和 PETG 搭配效果良好（需确保干燥）</li>
           <li>PLA Basic 和 PETG HT 可在同一次打印中互为支撑</li>
@@ -123,9 +104,20 @@
       </div>
       <div class="subtopic" id="temperature-gap-risk">
         <h4>温差风险</h4>
-        <p>请避免组合打印温度差异过大的材料，以防止巨大温差增加堵头风险，或对喷嘴及挤出机造成损坏。</p>
+        <p>使用多种材料进行打印时，必须考虑每种耗材的温度要求如何影响其他耗材，尤其是在封闭的加热腔内。例如，同时打印ABS和PLA具有挑战性，因为ABS需要较高的喷嘴温度（260°C）和暖和的腔体温度（50-60°C）来防止翘曲，而PLA在较低的温度下就会软化。在加热腔内，PLA可能会开始失去刚度、变形或过度拉丝，甚至可能由于热蠕变而堵塞挤出机。</p>
+      </div>
+      <div class="subtopic" id="interlocking-beams">
+        <h4>互锁梁</h4>
+        <p><a href="https://wiki.bambulab.com/zh/software/bambu-studio/beam-interlocking">拓竹 Wiki：互锁梁 ↗</a></p>
+        <p>由于两种耗材无法相互粘合，TPU 部分的手柄会与主体分离。</p>
+        <figure>
+          <img class="responsive-image" src="images/interlocking-beams-1.png" width="1280" height="692" loading="lazy" alt="未启用互锁时，TPU 手柄与主体分离。">
+        </figure>
+        <p>为了解决这个问题，我们将对两种耗材进行机械互锁，确保它们不会分离。启用互锁功能 (1) 后，两种不同的耗材将通过机械互锁结构 (2) 连接在一起，就像缝合在一起一样。</p>
+        <figure>
+          <img class="responsive-image" src="images/interlocking-beams-2.png" width="1280" height="692" loading="lazy" alt="切片示例中标出了互锁功能设置 (1) 和机械互锁结构 (2)。">
+        </figure>
       </div>
     </section>
     <footer>本章依据提供的 7 张 Bambu Studio 教程截图整理。未补写截图中只有标题、没有正文的条目。</footer>
   </article>
-</div>

@@ -13,13 +13,46 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.75 system-ui, "Microsoft YaHei", sans-serif; }
-main { width: min(1040px, calc(100% - 32px)); margin: 36px auto 56px; }
+main { width: min(1263px, calc(100% - 32px)); margin: 36px auto 56px; }
+main:is(.home-page, .slicing-page) { max-width: 1040px; }
 header { padding: clamp(20px, 5vw, 50px); border: 2px solid var(--brand); border-radius: 18px; }
 h1 { font-size: clamp(1.9rem, 5vw, 3.3rem); line-height: 1.2; margin: .25em 0; }
 header p { margin: 0; color: var(--green); }
 .label { font-size: .83rem; font-weight: 750; letter-spacing: .10em; }
 a { color: var(--green); text-underline-offset: 3px; }
 
+.page-layout { display: grid; grid-template-columns: 195px minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+.page-content { min-width: 0; }
+.page-content > :first-child { margin-top: 0; }
+.page-content :is(h2, h3)[id] { scroll-margin-top: 16px; }
+.page-toc {
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.page-toc p { margin: 0 0 6px; font-weight: bold; }
+.page-toc ol { margin: 0; padding-left: 22px; list-style: decimal; }
+.page-toc ul { margin: 0 0 4px; padding-left: 1.1em; font-size: .9rem; list-style: disc; }
+.page-toc li + li { margin-top: .35em; }
+.page-toc a { display: block; padding: 3px 0; text-decoration: underline; overflow-wrap: anywhere; }
+.page-toc a:hover { background: var(--tint); }
+.page-toc a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
 @media (max-width: 690px) {
   main { margin-top: 16px; }
+  .page-layout { display: block; }
+  .page-toc { position: static; max-height: none; overflow: visible; margin-bottom: 16px; }
+  .page-toc li + li { margin-top: 0; }
+}
+
+@media (421px <= width <= 690px) {
+  .page-toc ol { columns: 2; column-gap: 32px; }
+  .page-toc ol > li { break-inside: avoid; }
 }

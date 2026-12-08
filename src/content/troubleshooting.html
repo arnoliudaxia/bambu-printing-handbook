@@ -5,6 +5,18 @@
       <figure>
         <img src="images/troubleshooting-stringing.png" width="1200" height="652" loading="lazy" alt="两件皇冠形打印件对比：左侧有明显拉丝，右侧没有明显拉丝。">
       </figure>
+      <p><strong>一、烘干耗材：</strong>在耗材受潮时，极易出现拉丝漏料的情况</p>
+      <p><strong>二、逐件打印：</strong> 如果摆放了多个模型，或是打印较为复杂的模型，在打印时应尽量避免存在过多的空驶，可选用逐件打印的方式</p>
+      <figure class="full-width-figure">
+        <img src="images/troubleshooting-print-by-object.png" width="1280" height="647" loading="lazy" alt="逐件打印示意图。">
+      </figure>
+      <figure class="full-width-figure">
+        <img src="images/troubleshooting-print-by-object-2.png" width="1280" height="567" loading="lazy" alt="逐件打印的第二张示意图。">
+      </figure>
+      <p><strong>三、调节回抽：</strong> 在打完一层后会有一个回抽的动作避免耗材溢出，若出现较为严重的漏料情况，可以将回抽值提高（在原有基础上提高 0.2 mm）。</p>
+      <figure class="full-width-figure">
+        <img src="images/troubleshooting-stringing-retraction.png" width="1271" height="609" loading="lazy" alt="调节回抽值的设置示意图。">
+      </figure>
     </section>
     <section class="chapter-section" id="warping" aria-labelledby="warping-title">
       <h2 id="warping-title">翘曲</h2>
@@ -27,4 +39,19 @@
       <figure>
         <img src="images/troubleshooting-over-extrusion.png" width="1200" height="800" loading="lazy" alt="模型顶面过度挤出的示例。">
       </figure>
+    </section>
+    <section class="chapter-section" id="surface-holes" aria-labelledby="surface-holes-title">
+      <h2 id="surface-holes-title">模型表面有孔洞</h2>
+      <figure>
+        <img src="images/troubleshooting-surface-holes.png" width="849" height="666" loading="lazy" alt="TPU 打印模型表面出现孔洞的示例。">
+      </figure>
+      <h3>解决方法：</h3>
+      <ol>
+        <li>烘干耗材</li>
+        <li><strong>降低回抽长度：</strong>回抽距离过大可能导致出料延迟或短暂欠挤出，从而在模型表面形成空洞。可在当前配置基础上逐步降低回抽距离，每次降低 0.2 mm 后重新测试，直到空洞改善。
+          <figure>
+            <img src="images/troubleshooting-retraction-length.png" width="1000" height="531" loading="lazy" alt="回抽长度设置示意图。">
+          </figure>
+        </li>
+      </ol>
     </section>

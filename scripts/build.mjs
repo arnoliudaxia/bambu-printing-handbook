@@ -6,19 +6,42 @@ const dist = new URL('../dist/', import.meta.url);
 const shell = await readFile(new URL('shell.html', src), 'utf8');
 const readFragment = async file => (await readFile(new URL(`content/${file}`, src), 'utf8')).trimEnd();
 
+const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+const link = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+
+function renderTocList(entries, indent, ordered = true) {
+  const tag = ordered ? 'ol' : 'ul';
+  const items = entries.map(([href, label, children]) => {
+    const nested = children?.length ? `\n${renderTocList(children, `${indent}    `, false)}\n${indent}  ` : '';
+    return `${indent}  <li>${link(href, label)}${nested}</li>`;
+  });
+  return [`${indent}<${tag}>`, ...items, `${indent}</${tag}>`].join('\n');
+}
+
+function renderChapter(page, content) {
+  const tocTitle = page.tocHeadingHref ? link(page.tocHeadingHref, page.heading) : escapeHtml(page.heading);
+  return `    <div class="page-layout">
+      <nav class="page-toc" aria-label="手册目录">
+        <p>${tocTitle}</p>
+${renderTocList(page.toc, '        ')}
+      </nav>
+      <div class="page-content">
+${content}
+      </div>
+    </div>`;
+}
+
 const rendered = await Promise.all(pages.map(async page => {
-  const afterMain = [
-    page.afterMain && await readFragment(page.afterMain),
-    page.script && `  <script src="${page.script}"></script>`,
-  ].filter(Boolean).join('\n');
+  const content = await readFragment(page.file);
   const fields = {
     TITLE: page.home ? siteTitle : `${page.heading} · ${siteTitle}`,
     STYLESHEET: page.stylesheet ?? 'chapter-pages.css',
     MAIN_CLASS: page.mainClass ? ` class="${page.mainClass}"` : '',
     HEADER_LABEL: page.home ? '<p class="label">BAMBU LAB · 使用手册</p>' : '<p><a href="index.html">← 手册首页</a></p>',
     HEADING: page.heading,
-    CONTENT: await readFragment(page.file),
-    AFTER_MAIN: afterMain ? `${afterMain}\n` : '',
+    CONTENT: page.home ? content : renderChapter(page, content),
   };
   const html = shell.replace(/{{([A-Z_]+)}}/g, (_, key) => {
     if (!Object.hasOwn(fields, key)) throw new Error(`Unknown shell field: ${key}`);
