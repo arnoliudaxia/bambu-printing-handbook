@@ -1,5 +1,11 @@
 # 拓竹打印机手册
 
+非官方中文 3D 打印手册，整理 Bambu Studio 切片设置、H2C、AMS、打印材料、打印板、喷嘴与热端组件及常见故障排除。
+
+[在线阅读（GitHub Pages）](https://arnoliudaxia.github.io/bambu-printing-handbook/)
+
+## 本地预览
+
 需要 Node.js 22 或更新版本，无需安装 npm 依赖。
 
 ```sh
