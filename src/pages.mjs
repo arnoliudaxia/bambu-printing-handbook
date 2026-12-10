@@ -34,6 +34,7 @@ const chapters = [
       ['#air-filter', '空气滤芯'],
       ['#tpu-right-nozzle', 'TPU 耗材的喷嘴选择'],
       ['#bed-accessories', '热床附件'],
+      ['#maintenance', '清洁维护'],
     ],
   },
   {
@@ -57,8 +58,12 @@ const chapters = [
     toc: [
       ['#stringing', '拉丝'],
       ['#warping', '翘曲'],
-      ['#under-extrusion', '挤出不足'],
-      ['#over-extrusion', '过度挤出'],
+      ['#extrusion-issues', '挤出不足与过度挤出', [
+        ['#under-extrusion', '挤出不足'],
+        ['#over-extrusion', '过度挤出'],
+        ['#flow-ratio', '流量比例'],
+        ['#flow-dynamics', '动态流量校准'],
+      ]],
       ['#surface-holes', '模型表面有孔洞'],
     ],
   },
@@ -93,6 +98,18 @@ const chapters = [
         ['#solid-glue', '固体胶'],
         ['#liquid-glue', '液体胶'],
       ]],
+    ],
+  },
+  {
+    file: 'nozzles.html',
+    heading: '喷嘴/热端组件',
+    toc: [
+      ['#nozzle-sizes', '喷嘴尺寸', [
+        ['#nozzle-0-2mm', '0.2 mm 喷嘴'],
+        ['#nozzle-0-4mm', '0.4mm喷嘴'],
+        ['#nozzle-0-6mm', '0.6mm喷嘴'],
+      ]],
+      ['#nozzle-types', '喷嘴类型'],
     ],
   },
 ];

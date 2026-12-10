@@ -18,6 +18,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 .chapter-note-icon{flex:none;margin-top:3px;color:#8b5300}
 .chapter-section h2{margin:0 0 12px;font-size:1.4rem;line-height:1.4}
 .chapter-section figure{margin:16px 0 0}
+.chapter-video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:var(--background)}
 .chapter-section figure img{display:block;width:min(100%,645px);height:auto;margin-inline:auto}
 .materials-page .chapter-section figure img,
 .chapter-section .full-width-figure img{width:100%}

@@ -25,20 +25,33 @@
         <img src="images/troubleshooting-warping.jpg" width="1200" height="800" loading="lazy" alt="蓝色打印件右前角翘起，与打印平台之间出现缝隙。">
       </figure>
     </section>
-    <section class="chapter-section" id="under-extrusion" aria-labelledby="under-extrusion-title">
-      <h2 id="under-extrusion-title">挤出不足</h2>
+    <section class="chapter-section" id="extrusion-issues" aria-labelledby="extrusion-issues-title">
+      <h2 id="extrusion-issues-title">挤出不足与过度挤出</h2>
+      <h3 id="under-extrusion">挤出不足</h3>
       <p>当打印机未能向喷嘴输送足够的耗材时，就会产生打印对象中出现缝隙、层强度不足或部分不完整的情况。这一问题可能由多种因素造成，如挤出电机转速不足、喷嘴堵塞、温度设置不当或耗材本身存在问题。</p>
       <p>在下图示例中，缺料情况可以在模型表面的顶部看到，表面是比较稀疏的状态。</p>
       <figure>
         <img src="images/troubleshooting-under-extrusion.jpg" width="1200" height="800" loading="lazy" alt="挤出不足示例，模型顶部的打印走线稀疏。">
       </figure>
-    </section>
-    <section class="chapter-section" id="over-extrusion" aria-labelledby="over-extrusion-title">
-      <h2 id="over-extrusion-title">过度挤出</h2>
+      <h3 id="over-extrusion">过度挤出</h3>
       <p>若喷嘴挤出耗材过多，会导致耗材在打印模型上出现滴状突起、拉丝现象以及细节丢失等问题。这一问题往往由设置不当引起，如流量比例设置过高、挤出机未正确校准、耗材直径过大等。需重新校准流量比例并仔细调整相关设置，以确保打印质量。如下图示例，模型顶面的挤出过量。</p>
       <figure>
         <img src="images/troubleshooting-over-extrusion.png" width="1200" height="800" loading="lazy" alt="模型顶面过度挤出的示例。">
       </figure>
+      <h3 id="flow-ratio">流量比例</h3>
+      <figure>
+        <img src="images/troubleshooting-flow-ratio.png" width="916" height="346" loading="lazy" alt="流量比例示意图">
+      </figure>
+      <p>流量比例是指挤出机从喷嘴挤出的耗材量，以默认量的百分比或倍数来衡量。</p>
+      <ul>
+        <li>太高 → 过度挤出：模型出现凸起、线条重叠；</li>
+        <li>太低 → 挤出不足：线条之间出现缝隙。</li>
+      </ul>
+      <h3 id="flow-dynamics">动态流量校准</h3>
+      <figure>
+        <img src="images/troubleshooting-flow-dynamics.png" width="850" height="650" loading="lazy" alt="动态流量校准示意图">
+      </figure>
+      <p>在打印过程中动态调整流量，一般不用手动做</p>
     </section>
     <section class="chapter-section" id="surface-holes" aria-labelledby="surface-holes-title">
       <h2 id="surface-holes-title">模型表面有孔洞</h2>
