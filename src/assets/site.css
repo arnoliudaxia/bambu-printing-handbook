@@ -48,6 +48,9 @@
 /* ==========================================================================
    Base
    ========================================================================== */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -59,6 +62,8 @@ body {
 }
 main { width: min(var(--page-w), calc(100% - 32px)); margin: var(--space-6) auto var(--space-7); }
 a { color: var(--green); text-underline-offset: 3px; }
+:is(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+:is(p, li, dd) { text-wrap: pretty; }
 :is(a, button, summary):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 img { max-width: 100%; }
 
