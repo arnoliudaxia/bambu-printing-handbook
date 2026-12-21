@@ -30,7 +30,9 @@ ${renderTocList(page.toc, '        ')}
       <div class="page-content">
 ${content}
       </div>
-    </div>`;
+      <button type="button" class="toc-toggle" aria-expanded="false" aria-label="打开目录">目录</button>
+    </div>
+    <script src="toc-drawer.js"></script>`;
 }
 
 const rendered = await Promise.all(pages.map(async page => {

@@ -49,7 +49,10 @@
    Base
    ========================================================================== */
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-toc, .toc-toggle, .card { transition: none; }
+}
 
 * { box-sizing: border-box; }
 body {
@@ -165,21 +168,70 @@ header p a:hover { border-color: var(--brand); background: var(--tint); }
 /* ==========================================================================
    Responsive: one breakpoint for the layout, one for small phones
    ========================================================================== */
+
+/* The drawer handle only exists on small screens. */
+.toc-toggle { display: none; }
+
 @media (max-width: 720px) {
-  main { margin-top: var(--space-4); }
+  main { margin-top: var(--space-4); padding-right: 28px; }
   header { padding-bottom: var(--space-4); margin-bottom: var(--space-5); }
   .page-layout { display: block; }
+
+  /* TOC floats as a drawer that slides in from the right edge. */
   .page-toc {
-    position: static;
-    max-height: 38vh;
-    margin-bottom: var(--space-5);
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 30;
+    width: min(320px, 86vw);
+    max-height: none;
+    margin: 0;
+    padding: var(--space-5) var(--space-4);
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
   }
-  .page-toc > ol { columns: 2; column-gap: var(--space-5); }
-  .page-toc > ol > li { break-inside: avoid; }
+  .page-toc.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform .25s ease, visibility 0s;
+  }
+
+  /* Collapsed state: a vertical tab hugging the right edge. */
+  .toc-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    position: fixed;
+    top: 50%;
+    right: 0;
+    z-index: 40;
+    padding: 14px 5px;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 650;
+    color: var(--green);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-right: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+    transition: transform .25s ease, background-color .15s ease;
+  }
+  .toc-toggle:hover { background: var(--tint); }
+  .toc-toggle.is-open { transform: translate(calc(-1 * min(320px, 86vw)), -50%); }
+  .toc-toggle::after { content: "◀"; font-size: .65rem; }
+  .toc-toggle.is-open::after { content: "▶"; }
 }
 
 @media (max-width: 480px) {
-  .page-toc > ol { columns: 1; }
   .figure-pair { gap: var(--space-2); }
 }
 
@@ -258,6 +310,6 @@ figcaption { margin-top: var(--space-2); color: var(--muted); font-size: var(--s
 @media print {
   body { background: #fff; }
   main { width: auto; margin: 0; }
-  .page-toc, header p { display: none; }
+  .page-toc, .toc-toggle, header p { display: none; }
   .page-layout { display: block; }
 }
