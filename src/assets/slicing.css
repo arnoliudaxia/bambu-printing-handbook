@@ -17,6 +17,25 @@ dd { margin: 2px 0 10px; }
 .subtopic { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; scroll-margin-top: 16px; }
 .subtopic h4 { font-size: 1.1rem; margin: 0 0 8px; }
 .responsive-image, .layer-comparison img { display: block; width: 100%; height: auto; }
+.subtopic-child { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+.subtopic-child h5 { font-size: 1rem; margin: 0 0 8px; }
+.subtopic-child :is(h6) { font-size: .95rem; margin: 12px 0 4px; color: var(--green); }
+.figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+.figure-pair figure { margin: 0; }
+.figure-pair figcaption { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 8px; }
+@media (max-width: 690px) { .figure-pair { gap: 8px; } }
+.support-picker { margin: 14px 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--background); }
+.support-picker-label { margin: 0 0 8px; }
+.support-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.support-tab { font: inherit; cursor: pointer; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: inherit; }
+.support-tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.support-tab:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.support-panel { margin-top: 12px; }
+.support-panel[hidden] { display: none; }
+.support-panel-title { margin: 0 0 8px; }
+.support-panel ul { margin: .4em 0; padding-left: 1.4em; }
+.support-panel li + li { margin-top: .35em; }
+.chapter .note.support-cooling { margin: 14px 0 0; padding: 12px 16px; background: #fff7e6; border: 1px solid #f0cf9a; border-left: 6px solid #d97706; border-radius: 6px; }
 .fuzzy-preview { max-width: 692px; }
 .layer-comparison figcaption { margin: 0; }
 .layer-comparison dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; background: #008633; color: #fff; text-align: center; font-size: clamp(.78rem, 2.4vw, 1.08rem); font-variant-numeric: tabular-nums; }

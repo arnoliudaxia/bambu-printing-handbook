@@ -9,6 +9,8 @@ import { pages } from '../src/pages.mjs';
 const dist = new URL('../dist/', import.meta.url);
 const routes = pages.map(({ file }) => file);
 const tocLinks = markup => [...markup.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, label]) => [href, label]);
+const flattenToc = entries => entries.flatMap(([href, label, children = []]) => [[href, label], ...flattenToc(children)]);
+const countNestedLists = entries => entries.reduce((count, [, , children = []]) => count + (children.length ? 1 + countNestedLists(children) : 0), 0);
 
 for (const { file: route, home, toc, tocHeadingHref } of pages) {
   test(`${route} has external assets and valid local links`, async () => {
@@ -43,11 +45,11 @@ for (const { file: route, home, toc, tocHeadingHref } of pages) {
     assert.ok(sidebar, `${route}: missing shared TOC before content`);
     const markup = sidebar[1];
     assert.match(markup, /^\s*<p>.+<\/p>\s*<ol>\s*<li>[\s\S]+<\/li>\s*<\/ol>\s*$/);
-    assert.equal([...markup.matchAll(/<ul>/g)].length, toc.filter(([, , children]) => children?.length).length);
+    assert.equal([...markup.matchAll(/<ul>/g)].length, countNestedLists(toc));
     const links = tocLinks(markup);
     assert.deepEqual(links.map(([href]) => href), [
       ...(tocHeadingHref ? [tocHeadingHref] : []),
-      ...toc.flatMap(([href, , children = []]) => [href, ...children.map(([childHref]) => childHref)]),
+      ...flattenToc(toc).map(([href]) => href),
     ]);
     assert.ok(links.every(([href]) => href.startsWith('#')), `${route}: TOC must use same-page anchors`);
     assert.doesNotMatch(html, /floating-toc|ams-toc/);
@@ -67,6 +69,7 @@ test('slicing TOC retains the original link labels and order', async () => {
     ['#support', '支撑间距'],
     ['#multi-material-printing', '多材料打印'],
     ['#mixed-material-support', '异料支撑'],
+    ['#pla-petg-mutual-support', 'PLA 与 PETG 互相支撑'],
     ['#temperature-gap-risk', '温差风险'],
     ['#interlocking-beams', '互锁梁'],
   ]);

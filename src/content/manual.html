@@ -99,9 +99,65 @@
         <p>有时，两种耗材不粘连反而很有用。例如，您可以将其中一种材料打印成支撑结构，这样它就可以轻松地从主体上取下。</p>
         <ul>
           <li>PVA 与 PLA 和 PETG 搭配效果良好（需确保干燥）</li>
-          <li>PLA Basic 和 PETG HT 可在同一次打印中互为支撑</li>
+          <li>PLA Basic 和 PETG HF 可在同一次打印中互为支撑</li>
         </ul>
+        <div class="figure-pair">
+          <figure>
+            <img class="responsive-image" src="images/support-interface-only.png" width="1280" height="865" loading="lazy" alt="支撑耗材只用于支撑界面：模型悬垂面下方的支撑界面为黄色，支撑主体仍为主体耗材的绿色。">
+            <figcaption>支撑耗材只用于支撑界面</figcaption>
+          </figure>
+          <figure>
+            <img class="responsive-image" src="images/support-interface-and-body.png" width="1280" height="835" loading="lazy" alt="支撑耗材用于支撑界面+支撑主体：整个支撑结构（支撑界面和支撑主体）均为黄色。">
+            <figcaption>支撑耗材用于支撑界面+支撑主体</figcaption>
+          </figure>
+        </div>
+        <div class="subtopic subtopic-child" id="pla-petg-mutual-support">
+          <h5>PLA Basic 与 PETG HF、PETG Basic 互相支撑打印指南</h5>
+          <p><a href="https://wiki.bambulab.com/zh/filament-acc/filament/h2d-pla-and-petg-mutual-support">拓竹 Wiki：PLA Basic 与 PETG HF、PETG Basic 互相支撑打印指南 ↗</a></p>
+          <ul>
+            <li>推荐不要使用 PLA Matte、PLA Silk+、PLA-CF 等其他类型的 PLA；PETG Translucent、PETG-CF、PETG Matte 等其他类型的 PETG。</li>
+            <li>推荐打开打印机的前门和（或）顶盖。</li>
+            <li>不推荐使用 0.2 mm 喷嘴。</li>
+          </ul>
+          <div class="support-picker">
+            <p class="support-picker-label" id="support-picker-label"><strong>选择支撑耗材类型：</strong></p>
+            <div class="support-tabs" role="tablist" aria-labelledby="support-picker-label">
+              <button type="button" class="support-tab" role="tab" id="support-tab-pla" aria-controls="support-panel-pla" aria-selected="true">支撑耗材为 PLA</button>
+              <button type="button" class="support-tab" role="tab" id="support-tab-petg" aria-controls="support-panel-petg" aria-selected="false" tabindex="-1">支撑耗材为 PETG</button>
+            </div>
+            <div class="support-panel" role="tabpanel" id="support-panel-pla" aria-labelledby="support-tab-pla">
+              <p class="support-panel-title"><strong>主体耗材：PETG HF / PETG Basic；支撑耗材：PLA Basic</strong></p>
+              <h6>耗材参数</h6>
+              <ul>
+                <li><strong>PETG HF / PETG Basic 与 PLA Basic 都需设置</strong>：喷嘴设为首层和其它层 <strong>230 °C</strong>。</li>
+                <li><strong>光面 PEI / 纹理 PEI 打印板</strong>：仅当首层存在 PETG 耗材时，将首层和其他层设为 <strong>60 °C</strong>；若首层没有 PETG，则保持默认温度。</li>
+                <li>其他参数保持默认。</li>
+              </ul>
+              <h6>支撑参数</h6>
+              <ul>
+                <li>推荐<strong>仅将 PLA Basic 作为支撑接触面材料</strong>。</li>
+              </ul>
+            </div>
+            <div class="support-panel" role="tabpanel" id="support-panel-petg" aria-labelledby="support-tab-petg" hidden>
+              <p class="support-panel-title"><strong>主体耗材：PLA Basic；支撑耗材：PETG HF / PETG Basic</strong></p>
+              <h6>耗材参数</h6>
+              <ul>
+                <li><strong>PLA Basic</strong>：喷嘴设为首层和其它层 <strong>230 °C</strong>。当首层存在 PETG 耗材时，将光面 PEI 打印板 / 纹理 PEI 打印板首层和其他层设置为 <strong>60 °C</strong>。</li>
+                <li><strong>PETG HF / PETG Basic</strong>：喷嘴仅 <strong>PETG HF</strong> 设为 <strong>265 °C</strong>，PETG Basic 无须改动；光面 PEI / 纹理 PEI 打印板设为首层和其他层 <strong>60 °C</strong>；最大体积速度设为 <strong>10 mm³/s</strong>。</li>
+                <li>其他参数保持默认。</li>
+              </ul>
+              <h6>支撑参数</h6>
+              <ul>
+                <li>建议<strong>仅使用 PETG HF / PETG Basic 作为支撑接触面材料</strong>。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note support-cooling">
+            <strong>散热：</strong>当首层存在两种材料时，建议打印过程中打开打印机的前门和（或）顶盖。
+          </div>
+        </div>
       </div>
+      <script src="support-guide.js"></script>
       <div class="subtopic" id="temperature-gap-risk">
         <h4>温差风险</h4>
         <p>使用多种材料进行打印时，必须考虑每种耗材的温度要求如何影响其他耗材，尤其是在封闭的加热腔内。例如，同时打印ABS和PLA具有挑战性，因为ABS需要较高的喷嘴温度（260°C）和暖和的腔体温度（50-60°C）来防止翘曲，而PLA在较低的温度下就会软化。在加热腔内，PLA可能会开始失去刚度、变形或过度拉丝，甚至可能由于热蠕变而堵塞挤出机。</p>

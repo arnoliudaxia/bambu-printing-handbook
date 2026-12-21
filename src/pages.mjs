@@ -16,7 +16,9 @@ const chapters = [
       ['#fuzzy', '绒毛表面'],
       ['#support', '支撑间距'],
       ['#multi-material-printing', '多材料打印', [
-        ['#mixed-material-support', '异料支撑'],
+        ['#mixed-material-support', '异料支撑', [
+          ['#pla-petg-mutual-support', 'PLA 与 PETG 互相支撑'],
+        ]],
         ['#temperature-gap-risk', '温差风险'],
         ['#interlocking-beams', '互锁梁'],
       ]],
