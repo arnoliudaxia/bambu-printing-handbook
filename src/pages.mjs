@@ -15,6 +15,7 @@ const chapters = [
       ['#single-wall', '顶面单层墙'],
       ['#fuzzy', '绒毛表面'],
       ['#support', '支撑间距'],
+      ['#brim-ears', '耳状 Brim'],
       ['#multi-material-printing', '多材料打印', [
         ['#mixed-material-support', '异料支撑', [
           ['#pla-petg-mutual-support', 'PLA 与 PETG 互相支撑'],

@@ -3,7 +3,7 @@
       <p>Bambu Studio：从模型修复到表面与支撑，了解参数的作用和调整时机。</p>
     </div>
     <section id="layer">
-      <h3><span>01</span>层高</h3>
+      <h3><span>01</span>层高 「层纹显眼度」</h3>
       <p>层高建议范围为喷嘴直径的<strong>30%～70%</strong>。例如，0.4 mm 喷嘴建议范围是 <strong>0.12～0.28 mm</strong>。</p>
       <figure class="layer-comparison">
         <img src="images/layer-height-comparison.jpg" width="1154" height="445" alt="同一个绿色模型在三种层高下的打印效果，圆形特写显示顶部层纹从左到右逐渐明显">
@@ -92,8 +92,31 @@
       </dl>
       <p class="note">这两项参数不是孤立的，它们需要协同调整。它们的组合设置会极大地影响最终模型的被支撑区域表面质量以及将支撑从模型上分离的难度。找到两者的最佳平衡点，是实现高效且高质量打印的关键。</p>
     </section>
+    <section id="brim-ears">
+      <h3><span>07</span>耳状 Brim</h3>
+      <p>整圈 Brim 拆除较麻烦，也不是每段边缘都需要加。用耳状 Brim 工具，可以只在容易翘边的尖角处添加 Brim。</p>
+      <p><a href="https://wiki.bambulab.com/zh/software/bambu-studio/brim-ears">拓竹 Wiki：耳状 Brim ↗</a></p>
+      <figure>
+        <img src="images/brim-ear-print.jpg" width="659" height="650" loading="lazy" alt="模型底部的尖角处添加了耳状 Brim">
+        <figcaption>耳状 Brim 打印示意</figcaption>
+      </figure>
+      <h4>将 Brim 类型设为「绘制」</h4>
+      <p>先将 Brim 类型设为「绘制」，再打开耳状 Brim 工具。</p>
+      <p><img src="images/brim-ear-painted.png" width="399" height="428" loading="lazy" alt="Brim 类型设为绘制"></p>
+      <figure>
+        <img src="images/brim-ear-painted-mode.gif" width="1912" height="798" loading="lazy" alt="将 Brim 类型切换到绘制模式的操作演示">
+      </figure>
+      <h4>自动生成</h4>
+      <figure>
+        <img src="images/brim-ear-auto.gif" width="1235" height="810" loading="lazy" alt="自动在模型尖角处生成耳状 Brim 的操作演示">
+      </figure>
+      <h4>手动绘制</h4>
+      <figure>
+        <img src="images/brim-ear-manual.gif" width="1494" height="762" loading="lazy" alt="手动添加或删除耳状 Brim 的操作演示">
+      </figure>
+    </section>
     <section id="multi-material-printing">
-      <h3><span>07</span>多材料打印</h3>
+      <h3><span>08</span>多材料打印</h3>
       <div class="subtopic" id="mixed-material-support">
         <h4>异料支撑</h4>
         <p>有时，两种耗材不粘连反而很有用。例如，您可以将其中一种材料打印成支撑结构，这样它就可以轻松地从主体上取下。</p>

@@ -56,7 +56,7 @@ for (const { file: route, home, toc, tocHeadingHref } of pages) {
   });
 }
 
-test('slicing TOC retains the original link labels and order', async () => {
+test('slicing TOC follows the expected link labels and order', async () => {
   const html = await readFile(new URL('manual.html', dist), 'utf8');
   assert.deepEqual(tocLinks(html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1]), [
     ['#slicing', '切片设置'],
@@ -67,6 +67,7 @@ test('slicing TOC retains the original link labels and order', async () => {
     ['#single-wall', '顶面单层墙'],
     ['#fuzzy', '绒毛表面'],
     ['#support', '支撑间距'],
+    ['#brim-ears', '耳状 Brim'],
     ['#multi-material-printing', '多材料打印'],
     ['#mixed-material-support', '异料支撑'],
     ['#pla-petg-mutual-support', 'PLA 与 PETG 互相支撑'],
